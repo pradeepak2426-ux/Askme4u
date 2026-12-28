@@ -1,205 +1,26 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ASKME4U</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#f1f3f6;padding-bottom:65px}
-header{background:#123c9e;color:#fff;padding:12px;display:flex;gap:10px;align-items:center;position:sticky;top:0}
-.logo{font-size:24px;font-weight:900;font-style:italic}.logo span{color:#ffb300}
-#q{flex:1;min-width:0;padding:11px;border:0;border-radius:8px}
-#cartBtn{background:none;border:0;color:#fff;font-weight:900}
-.banner{margin:14px;padding:30px;border-radius:16px;color:#fff;background:linear-gradient(100deg,#123c9e,#ff2e88)}
-.menu{display:flex;gap:18px;overflow:auto;background:#fff;padding:14px;font-weight:700}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}
-.card{background:#fff;border-radius:14px;overflow:hidden}
-.card img{width:100%;height:145px;object-fit:cover}
-.info{padding:11px}.price{font-size:19px;font-weight:900;color:#ff6a00}
-.add{width:100%;padding:11px;border:0;border-radius:9px;background:#ff9f00;font-weight:900;margin-top:8px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);overflow:auto;padding:15px;z-index:9}
-.box{background:#fff;max-width:500px;margin:20px auto;border-radius:18px;padding:20px}
-.box img{width:100%;height:260px;object-fit:cover;border-radius:14px}
-.inp{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:11px}
-.row{display:flex;justify-content:space-between;align-items:center;margin:12px 0}
-.qty{display:flex;gap:14px;align-items:center;font-weight:900}
-.qty button{width:38px;height:38px;border-radius:50%}
-.btns{display:flex;gap:10px}.btns button{flex:1;padding:15px;border:0;border-radius:10px;font-weight:900}
-.orange{background:#ff9f00}.red{background:#fb641b;color:#fff}
-.main{width:100%;padding:15px;border:0;border-radius:10px;background:#fb641b;color:#fff;font-weight:900}
-.cancel{width:100%;padding:12px;border:0;background:#fff;font-weight:700}
-.citem{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee}
-.citem img{width:72px;height:72px;object-fit:cover;border-radius:10px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px;font-weight:700}
-</style></head><body>
-<header><div class="logo">ASK<span>ME</span>4U</div>
-<input id="q" placeholder="Search">
-<button id="cartBtn">Cart <span id="cc">0</span></button></header>
-<div class="banner"><h1>Keliddu Yella Sigatte</h1><p>Hotel Kirana Dress Mobile Bakery Medicine</p></div>
-<div class="menu" id="menu"></div>
-<h2 style="padding:14px" id="title">All Products</h2>
-<div class="grid" id="grid"></div>
-<div style="padding:14px" class="btns">
-<button class="orange" id="sellerBtn">Seller Add</button>
-<button class="red" id="signupBtn">Sign Up</button></div>
-<div class="bottom"><div>Home</div><div>Shop</div><div id="bCart">Cart</div><div id="bSign">Account</div></div>
-<div id="detailBox" class="modal"><div class="box">
-<button class="cancel" data-close="detailBox">Close</button>
-<img id="dImg"><h2 id="dName"></h2><p id="dCat"></p>
-<label><b>Size</b></label><select class="inp" id="dSize"></select>
-<div class="row"><b>Quantity</b><div class="qty">
-<button id="minus">-</button><span id="dq">1</span><button id="plus">+</button></div></div>
-<div class="row"><b>Total</b><span class="price" id="dTotal"></span></div>
-<div class="btns"><button class="orange" id="addBtn">ADD TO CART</button>
-<button class="red" id="buyBtn">BUY NOW</button></div></div></div>
-<div id="cartBox" class="modal"><div class="box"><h2>Nimma Cart</h2>
-<div id="cartList"></div>
-<div class="row"><b>Delivery</b><b>FREE</b></div>
-<div class="row"><b>Total</b><span class="price" id="cartTotal"></span></div>
-<button class="main" id="checkoutBtn">PLACE ORDER</button>
-<button class="cancel" data-close="cartBox">Continue Shopping</button></div></div>
-<div id="orderBox" class="modal"><div class="box"><h2>Delivery Details</h2>
-<input id="oName" class="inp" placeholder="Nimma Hesaru">
-<input class="inp" placeholder="Mobile Number">
-<textarea class="inp" placeholder="Full Address"></textarea>
-<select class="inp"><option>Cash on Delivery</option><option>UPI</option></select>
-<div class="row"><b>Total</b><span class="price" id="oTotal"></span></div>
-<button class="main" id="confirmBtn">ORDER CONFIRM</button>
-<button class="cancel" data-close="orderBox">Cancel</button></div></div>
-<div id="formBox" class="modal"><div class="box"><h2 id="formTitle">Sign Up</h2>
-<input id="fName" class="inp" placeholder="Hesaru / Shop Hesaru">
-<input class="inp" placeholder="Mobile Number">
-<textarea class="inp" placeholder="Address"></textarea>
-<button class="main" id="formBtn">Submit</button>
-<button class="cancel" data-close="formBox">Cancel</button></div></div><script>
-var U="https://images.unsplash.com/";
-var raw=[
-"Masala Dosa|Hotel|photo-1630383249896-424e482df921|1 Plate:80,2 Plate:150",
-"Chicken Biryani|Hotel|photo-1563379091339-03b21ab4a4f8|Half:120,Full:180,Family:650",
-"Idli Vada|Hotel|photo-1589301760014-d929f3979dbc|1 Plate:60,2 Plate:110",
-"Akki|Kirana|photo-1586201375761-83865001e31c|1kg:65,5kg:320,10kg:620",
-"Sakkare|Kirana|photo-1581441363689-1790c9c0d13c|500g:25,1kg:45,5kg:220",
-"Toor Dal|Kirana|photo-1515543904379-3d757afe72e4|500g:85,1kg:160",
-"Sunflower Oil|Kirana|photo-1474979266404-7eaacbcd87c5|500ml:75,1L:140,5L:680",
-"Men T-Shirt|Dress|photo-1521572163474-6864f9cf17ab|S:399,M:399,L:449,XL:499",
-"Women Kurti|Dress|photo-1610030469983-98e550d6193c|S:599,M:599,L:649",
-"Jeans Pant|Dress|photo-1542272604-787c3835535d|30:799,32:799,34:849",
-"Smartphone|Mobile|photo-1511707171634-5f897ff02aa9|64GB:8999,128GB:11999",
-"Earphones|Mobile|photo-1505740420928-5e560c06d30e|Wired:299,Wireless:999",
-"Fast Charger|Mobile|photo-1583863788434-e58a36330cf0|18W:299,33W:499,65W:799",
-"Chocolate Cake|Bakery|photo-1578985545062-69928b1d9587|250g:250,500g:450,1kg:850",
-"Fresh Bread|Bakery|photo-1509440159596-0249088772ff|Small:30,Big:40",
-"Cookies|Bakery|photo-1499636136210-6f4ee915583e|250g:120,500g:220",
-"Paracetamol|Medicine|photo-1587854692152-cbe660dbde88|10 Tablet:30,20 Tablet:55",
-"Vitamin C|Medicine|photo-1607619056574-7b8d3ee536b2|30 Tablet:199,60 Tablet:349",
-"Cough Syrup|Medicine|photo-1585435557343-3b092031a831|60ml:70,100ml:110",
-"Bandage|Medicine|photo-1603398938378-e54eab446dde|Small:60,Big:120"
-];
-var products=raw.map(function(r){
- var a=r.split("|");
- var sizes=a[3].split(",").map(function(s){
-  var x=s.split(":");return [x[0],+x[1]];
- });
- return [a[0],a[1],a[2],sizes];
-});
-var active="All",cart=[],cur=0;
-function el(id){return document.getElementById(id)}
-function openBox(id){el(id).style.display="block"}
-function closeBox(id){el(id).style.display="none"}
-document.querySelectorAll("[data-close]").forEach(function(b){
- b.onclick=function(){closeBox(b.getAttribute("data-close"))};
-});
-["All","Hotel","Kirana","Dress","Mobile","Bakery","Medicine"].forEach(function(c){
- var s=document.createElement("span");s.textContent=c;
- s.onclick=function(){active=c;el("title").textContent=c+" Products";render()};
- el("menu").appendChild(s);
-});
-function render(){
- el("grid").innerHTML="";
- products.forEach(function(p,i){
-  if(active!="All"&&p[1]!=active)return;
-  if(p[0].toLowerCase().indexOf(el("q").value.toLowerCase())<0)return;
-  var card=document.createElement("div");card.className="card";
-  var im=document.createElement("img");im.src=U+p[2]+"?w=600";
-  var info=document.createElement("div");info.className="info";
-  info.innerHTML="<h4>"+p[0]+"</h4><p>"+p[1]+" - "+p[3][0][0]+"</p><p class=price>Rs."+p[3][0][1]+"</p>";
-  var btn=document.createElement("button");btn.className="add";btn.textContent="Add to Cart";
-  btn.onclick=function(e){e.stopPropagation();quickAdd(i)};
-  info.appendChild(btn);card.appendChild(im);card.appendChild(info);
-  card.onclick=function(){detail(i)};
-  el("grid").appendChild(card);
- });
-}
-function detail(i){
- cur=i;var p=products[i];
- el("dImg").src=U+p[2]+"?w=700";
- el("dName").textContent=p[0];el("dCat").textContent=p[1];
- el("dq").textContent=1;el("dSize").innerHTML="";
- p[3].forEach(function(s,j){
-  var o=document.createElement("option");o.value=j;
-  o.textContent=s[0]+" - Rs."+s[1];el("dSize").appendChild(o);
- });
- dCalc();openBox("detailBox");
-}
-function dCalc(){
- var s=products[cur][3][el("dSize").value];
- el("dTotal").textContent="Rs."+(s[1]*el("dq").textContent);
-}
-el("dSize").onchange=dCalc;
-el("minus").onclick=function(){el("dq").textContent=Math.max(1,+el("dq").textContent-1);dCalc()};
-el("plus").onclick=function(){el("dq").textContent=+el("dq").textContent+1;dCalc()};
-function quickAdd(i){
- var p=products[i];
- cart.push([p[0],p[3][0][0],p[3][0][1],1,p[2]]);
- updateCart();alert("Cart ge add aytu");
-}
-function addCart(buy){
- var p=products[cur],s=p[3][el("dSize").value];
- cart.push([p[0],s[0],s[1],+el("dq").textContent,p[2]]);
- updateCart();closeBox("detailBox");
- if(buy)checkout();else openCart();
-}
-el("addBtn").onclick=function(){addCart(0)};
-el("buyBtn").onclick=function(){addCart(1)};
-function updateCart(){
- var n=0;cart.forEach(function(c){n+=c[3]});el("cc").textContent=n;
-}
-function total(){
- var n=0;cart.forEach(function(c){n+=c[2]*c[3]});return n;
-}
-function openCart(){
- el("cartList").innerHTML="";
- cart.forEach(function(c,i){
-  var d=document.createElement("div");d.className="citem";
-  var im=document.createElement("img");im.src=U+c[4]+"?w=300";
-  var info=document.createElement("div");
-  info.innerHTML="<h4>"+c[0]+"</h4><p>Size "+c[1]+" Qty "+c[3]+"</p><b>Rs."+(c[2]*c[3])+"</b><br>";
-  var btn=document.createElement("button");btn.textContent="Remove";
-  btn.onclick=function(){cart.splice(i,1);updateCart();openCart()};
-  info.appendChild(btn);d.appendChild(im);d.appendChild(info);
-  el("cartList").appendChild(d);
- });
- if(!cart.length)el("cartList").textContent="Cart empty ide";
- el("cartTotal").textContent="Rs."+total();openBox("cartBox");
-}
-function checkout(){
- if(!cart.length){alert("First product add madi");return}
- closeBox("cartBox");el("oTotal").textContent="Rs."+total();openBox("orderBox");
-}
-el("cartBtn").onclick=openCart;
-el("bCart").onclick=openCart;
-el("checkoutBtn").onclick=checkout;
-el("q").oninput=render;
-el("confirmBtn").onclick=function(){
- if(!el("oName").value){alert("Hesaru type madi");return}
- el("orderBox").innerHTML="<div class=box style=text-align:center><h2>Order Placed</h2><p>"+el("oName").value+" Rs."+total()+"</p><br><button class=main onclick=location.reload()>OK</button></div>";
- cart=[];updateCart();
-};
-function showForm(t){el("formTitle").textContent=t;openBox("formBox")}
-el("signupBtn").onclick=function(){showForm("Sign Up")};
-el("bSign").onclick=function(){showForm("Sign Up")};
-el("sellerBtn").onclick=function(){showForm("Seller Add")};
-el("formBtn").onclick=function(){
- el("formBox").innerHTML="<div class=box style=text-align:center><h2>Done</h2><p>"+el("fName").value+"</p><br><button class=main onclick=location.reload()>OK</button></div>";
-};
-render();
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ASKME4U</title>
+<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f6f6f6}header{background:#111;color:#fff;padding:15px;display:flex;justify-content:space-between;position:sticky;top:0}.logo{font-size:24px;font-weight:bold}.logo span{color:#ff9800}button{background:#ff9800;border:0;padding:10px 14px;border-radius:8px;font-weight:bold}.hero{background:#222;color:#fff;text-align:center;padding:35px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;padding:15px}.card{background:#fff;padding:15px;border-radius:12px;text-align:center}.card div{font-size:55px}.modal{display:none;position:fixed;inset:0;background:#000a;align-items:center;justify-content:center;padding:15px}.box{background:#fff;padding:20px;border-radius:12px;width:100%;max-width:420px;max-height:90vh;overflow:auto}input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}.row{display:flex;justify-content:space-between;margin:8px 0}.green{background:#25D366;color:#fff;width:100%;margin-top:10px}</style></head>
+<body>
+<header><div class="logo">ASK<span>ME</span>4U</div><div><button onclick="openBox('loginBox')" id="userBtn">Sign In</button> <button onclick="showCart()">🛒 <span id="count">0</span></button></div></header>
+<div class="hero"><h1>Keliddu Yella Sigatte</h1><p>Best Products • Best Price</p></div>
+<div class="grid" id="products"></div>
+<div class="modal" id="loginBox"><div class="box"><h2>Sign In</h2><input id="name" placeholder="Ninn Hesaru"><input id="phone" placeholder="Mobile Number" type="tel"><input id="address" placeholder="Address"><button style="width:100%" onclick="login()">Login</button><button style="width:100%;margin-top:8px;background:#ddd" onclick="closeBox('loginBox')">Close</button></div></div>
+<div class="modal" id="cartBox"><div class="box"><h2>Ninn Cart</h2><div id="cartItems"></div><div class="row"><b>Total</b><b id="total">₹0</b></div><button style="width:100%" onclick="makeBill()">Bill Generate Madi</button><button style="width:100%;margin-top:8px;background:#ddd" onclick="closeBox('cartBox')">Close</button></div></div>
+<div class="modal" id="billBox"><div class="box"><h2 style="text-align:center">ASKME4U BILL</h2><div id="billData"></div><button class="green" onclick="sendWhatsApp()">WhatsApp Alli Order Kalisi</button><button style="width:100%;margin-top:8px" onclick="window.print()">Bill Download / Print</button><button style="width:100%;margin-top:8px;background:#ddd" onclick="closeBox('billBox')">Close</button></div></div>
+<script>
+const OWNER_WHATSAPP="917338153656";
+const items=[["🎧","Wireless Headphones",1499],["⌚","Smart Watch",1999],["👟","Running Shoes",1299],["🕶️","Sunglasses",799],["🎒","Backpack",999],["🔊","Bluetooth Speaker",1799]];
+let cart=JSON.parse(localStorage.cart||"[]"),user=JSON.parse(localStorage.user||"null"),billText="";
+products.innerHTML=items.map((p,i)=>`<div class="card"><div>${p[0]}</div><h3>${p[1]}</h3><p><b>₹${p[2]}</b></p><button onclick="add(${i})">Add to Cart</button></div>`).join("");
+function save(){localStorage.cart=JSON.stringify(cart);count.innerText=cart.length;if(user)userBtn.innerText="Hi, "+user.name}
+function add(i){cart.push(items[i]);save();alert("Cart ge add aytu")}
+function openBox(id){document.getElementById(id).style.display="flex"}
+function closeBox(id){document.getElementById(id).style.display="none"}
+function login(){if(!name.value||phone.value.length<10)return alert("Name + 10 digit number hakku");user={name:name.value,phone:phone.value,address:address.value};localStorage.user=JSON.stringify(user);save();closeBox("loginBox");alert("Login aytu bro")}
+function showCart(){cartItems.innerHTML=cart.length?cart.map((p,i)=>`<div class="row"><span>${p[1]}</span><span>₹${p[2]} <button onclick="removeItem(${i})">X</button></span></div>`).join(""):"Cart khali ide";total.innerText="₹"+cart.reduce((s,p)=>s+p[2],0);openBox("cartBox")}
+function removeItem(i){cart.splice(i,1);save();showCart()}
+function makeBill(){if(!user){closeBox("cartBox");openBox("loginBox");return alert("Modlu Sign In madi")}if(!cart.length)return alert("Cart khali ide");let t=cart.reduce((s,p)=>s+p[2],0),no="AM"+Date.now().toString().slice(-6);billText=`ASKME4U ORDER\nBill No: ${no}\nName: ${user.name}\nPhone: ${user.phone}\nAddress: ${user.address}\n\n`+cart.map(p=>`${p[1]} - ₹${p[2]}`).join("\n")+`\n\nTotal: ₹${t}`;billData.innerHTML=`<p>Bill No: <b>${no}</b></p><p>${user.name} | ${user.phone}</p><p>${user.address}</p><hr>`+cart.map(p=>`<div class="row"><span>${p[1]}</span><span>₹${p[2]}</span></div>`).join("")+`<hr><div class="row"><b>Total</b><b>₹${t}</b></div>`;closeBox("cartBox");openBox("billBox")}
+function sendWhatsApp(){window.open("https://wa.me/"+OWNER_WHATSAPP+"?text="+encodeURIComponent(billText));cart=[];save()}
+save();
 </script></body></html>
